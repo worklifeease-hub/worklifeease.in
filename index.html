@@ -3,59 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Threadkeeper – never lose track of an email thread</title>
-<meta name="description" content="Threadkeeper is an Android app that shows which Gmail conversations need your reply, which are waiting on others, and reminds you when a mail has had no reply.">
+<title>Worklife.Ease – Android apps for site and office work</title>
+<meta name="description" content="Worklife.Ease makes three Android apps: Bar Build for bar bending schedules, Tap DPR for site progress reports, and Threadkeeper for email follow-up.">
 <style>
-body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#16201E;background:#F5F7F6}
-header{background:#0E6B63;color:#fff;padding:48px 20px 56px;text-align:center}
-.icon{width:96px;height:96px;border-radius:24px;background:#0E6B63 url(logo-white.svg) center/66px no-repeat;margin:0 auto 18px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-h1{font-size:40px;margin:0}
-header p{font-size:19px;opacity:.9;margin:6px 0 0}
-main{max-width:860px;margin:0 auto;padding:10px 20px 50px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:-30px}
-.f{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.f b{display:block;color:#0E6B63;margin-bottom:4px}
-h2{font-size:22px;margin:36px 0 8px}
-.priv{background:#E2F1EF;border-radius:14px;padding:16px 18px}
-a{color:#0E6B63}
-footer{text-align:center;color:#5F6B68;font-size:14px;padding:24px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1B1F24;background:#fff}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
+.top b{font-size:20px;letter-spacing:-.01em}
+.top nav{display:flex;gap:20px}
+a{color:inherit;text-underline-offset:3px}
+.top nav a{text-decoration:none;padding:8px 0}
+.top nav a:hover{text-decoration:underline}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.03em;margin:44px 0 14px;max-width:15ch;text-wrap:balance}
+.lead{font-size:19px;color:#4D545D;margin:0 0 48px;max-width:56ch}
+h2{font-size:28px;letter-spacing:-.02em;line-height:1.2;margin:0 0 18px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.p{display:flex;flex-direction:column;border-radius:22px;padding:26px 26px 0;color:#fff;text-decoration:none;overflow:hidden}
+.bb{background:#2B2F36}.td{background:#16294A}.tk{background:#0E6B63}
+.p .id{display:flex;align-items:center;gap:14px}
+.p .ic{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.p .ic.tki{background:#0E6B63 url(logo-white.svg) center/38px no-repeat}
+.p h3{font-size:25px;line-height:1.2;letter-spacing:-.02em;margin:0}
+.p p{margin:16px 0 0}
+.p .cost{font-size:15px;opacity:.85;margin-top:10px}
+.p .go{display:inline-block;align-self:flex-start;margin:20px 0 26px;background:#fff;color:#1B1F24;font-weight:600;border-radius:10px;padding:9px 16px}
+.p:hover .go{text-decoration:underline}
+.p img{display:block;width:84%;height:auto;aspect-ratio:560/640;object-fit:cover;object-position:top;margin:auto auto 0;border-radius:16px 16px 0 0;box-shadow:0 0 0 5px rgba(0,0,0,.35)}
+a:focus-visible{outline:3px solid #C8683A;outline-offset:3px}
+section{padding-top:72px}
+.note{color:#4D545D;margin:16px 0 0}
+dl{margin:0;border-top:1px solid #D9DDE2}
+dl div{display:grid;grid-template-columns:180px 1fr;gap:8px 24px;padding:18px 0;border-bottom:1px solid #D9DDE2}
+dt{font-weight:600}dd{margin:0;max-width:70ch}
+dd a{display:inline-block;margin-top:6px}dd a.in{display:inline;margin:0}
+footer{margin-top:72px;border-top:1px solid #D9DDE2;color:#4D545D;font-size:15px;padding:24px 0 36px}
+@media(max-width:900px){.products{grid-template-columns:1fr}.p img{width:min(300px,84%);aspect-ratio:560/460}section{padding-top:56px}}
+@media(max-width:600px){.top nav{gap:14px;font-size:15px}.top b{font-size:18px}dl div{grid-template-columns:1fr}h1{margin-top:28px}.lead{margin-bottom:36px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="icon"></div>
-  <h1>Threadkeeper</h1>
-  <p>Never lose track of an email thread.</p>
+<header class="w top">
+  <b>Worklife.Ease</b>
+  <nav><a href="#products">Products</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
 </header>
-<main>
-  <div class="grid">
-    <div class="f"><b>Needs my reply</b>See at a glance every Gmail conversation where someone is waiting for you.</div>
-    <div class="f"><b>Awaiting their reply</b>Know which of your mails are still unanswered – and for how many working days.</div>
-    <div class="f"><b>Reminders</b>Get a notification when your mail has had no reply after the number of working days you choose.</div>
-    <div class="f"><b>Your projects</b>Group mail by project, client or category using your own keywords, codes or domains.</div>
-    <div class="f"><b>Reply in Gmail</b>Tap Reply and Gmail opens a reply already addressed to the right people. View conversation shows the whole thread.</div>
-    <div class="f"><b>Close and snooze</b>Close a thread when it is done – it reopens by itself if someone writes again.</div>
+<main class="w">
+  <h1>Android apps for site and office work</h1>
+  <p class="lead">Steel quantities from a drawing, the day’s progress on a plan, and the emails still waiting for a reply.</p>
+
+  <h2 id="products">Products</h2>
+  <div class="products">
+    <a class="p bb" href="barbuild/">
+      <div class="id"><img class="ic" style="margin:0;aspect-ratio:1" src="barbuild/logo.svg" alt=""><h3>Bar Build</h3></div>
+      <p>Bar bending schedules from your drawing PDFs, with a cutting plan that uses your offcuts first.</p>
+      <p class="cost">Free, with ads. Needs internet.</p>
+      <span class="go">See Bar Build</span>
+      <img src="img/barbuild.webp" width="560" height="860" alt="Bar Build project overview with total steel, bars to buy and scrap">
+    </a>
+    <a class="p td" href="tapdpr/">
+      <div class="id"><img class="ic" style="margin:0;aspect-ratio:1" src="tapdpr/logo.svg" alt=""><h3>Tap DPR</h3></div>
+      <p>Tap what was done today on your layout drawing, then share a finished daily progress report.</p>
+      <p class="cost">Free, with ads. Needs internet.</p>
+      <span class="go">See Tap DPR</span>
+      <img src="img/tapdpr.webp" width="560" height="860" alt="Tap DPR dashboard with projects, team and sharing">
+    </a>
+    <a class="p tk" href="threadkeeper/">
+      <div class="id"><span class="ic tki"></span><h3>Threadkeeper</h3></div>
+      <p>See which Gmail conversations need your reply, and get a reminder when nobody answers yours.</p>
+      <p class="cost">Free, with ads.</p>
+      <span class="go">See Threadkeeper</span>
+      <img src="img/threadkeeper.webp" width="560" height="860" alt="Threadkeeper list of emails sorted by who has to reply">
+    </a>
   </div>
+  <p class="note">All three are being prepared for Google Play. The download links will be added here. The screens show sample data.</p>
 
-  <h2>How it works</h2>
-  <p>Sign in with your Google account and give Threadkeeper read-only access to Gmail. The app reads the senders, recipients, subjects, dates and short previews of your recent conversations, works out who is waiting for whom, and checks again in the background so reminders reach you on time.</p>
+  <section id="privacy">
+    <h2>Your work stays on your phone</h2>
+    <dl>
+      <div><dt>Bar Build</dt><dd>Drawings are read on the phone and are not uploaded. There is no account.<br><a href="barbuild/privacy.html">Bar Build privacy policy</a></dd></div>
+      <div><dt>Tap DPR</dt><dd>Projects stay on the phone until you share a report or a project file yourself. There is no account.<br><a href="tapdpr/privacy.html">Tap DPR privacy policy</a></dd></div>
+      <div><dt>Threadkeeper</dt><dd>It only reads your Gmail and can never send, change or delete mail. Your mail is never shared, sold or used for advertising or AI training. Threadkeeper’s use and transfer of information received from Google APIs to any other app will adhere to the <a class="in" href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.<br><a href="privacy.html">Threadkeeper privacy policy</a></dd></div>
+    </dl>
+    <p class="note">The ads come from Google, whose ad software collects technical data such as the IP address. It is never given your drawings, projects or mail. Each policy explains the details.</p>
+  </section>
 
-  <h2>Your privacy</h2>
-  <div class="priv">
-    Threadkeeper only <b>reads</b> your Gmail – it can never send, change or delete mail. Everything it keeps stays on your phone; there is no Threadkeeper server and your mail is never shared, sold or used for advertising or AI training.
-    Threadkeeper's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.
-    <br><br><a href="privacy.html"><b>Read the full privacy policy</b></a>
-  </div>
-
-  <h2>Get it</h2>
-  <p>Threadkeeper is available for Android on Google Play. <!-- Play link goes here once published --></p>
-
-  <h2>More from Worklife.Ease</h2>
-  <p><a href="barbuild/"><b>Bar Build</b></a>: bar bending schedules from your drawings, for construction sites and offices.</p>
-
-  <h2>Contact</h2>
-  <p>Questions or support: <a href="mailto:worklife.ease@gmail.com">worklife.ease@gmail.com</a></p>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="margin:0">Questions, suggestions or errors: <a href="mailto:worklife.ease@gmail.com">worklife.ease@gmail.com</a></p>
+  </section>
 </main>
-<footer>© Worklife.Ease · <a href="privacy.html">Privacy policy</a></footer>
+<footer><div class="w">© Worklife.Ease</div></footer>
 </body>
 </html>
